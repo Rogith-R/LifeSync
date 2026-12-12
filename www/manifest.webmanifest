@@ -1,0 +1,57 @@
+{
+  "id": "./",
+  "name": "LifeSync – Smart Personal Life Assistant",
+  "short_name": "LifeSync",
+  "description": "Manage tasks, habits, focus, expenses, moods, and goals in one premium personal dashboard.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["productivity", "lifestyle", "finance", "health"],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Add task",
+      "short_name": "Add task",
+      "description": "Create a new task",
+      "url": "./index.html?action=add-task"
+    },
+    {
+      "name": "Start focus session",
+      "short_name": "Focus",
+      "description": "Open the Pomodoro focus timer",
+      "url": "./index.html?action=focus"
+    },
+    {
+      "name": "Add transaction",
+      "short_name": "Add expense",
+      "description": "Record an income or expense",
+      "url": "./index.html?action=add-expense"
+    }
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

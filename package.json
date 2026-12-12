@@ -1,0 +1,15 @@
+{
+  "name": "lifesync",
+  "version": "1.1.0",
+  "private": true,
+  "description": "LifeSync – premium personal life assistant (installable PWA)",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^9.2.0"
+  }
+}

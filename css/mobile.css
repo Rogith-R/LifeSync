@@ -1,0 +1,681 @@
+/* ==========================================
+   LifeSync – Mobile app experience
+   Phone-first shell: bottom tab bar, quick-add
+   button, bottom-sheet forms and comfortable
+   touch targets. Loaded after style.css so it
+   only overrides the phone layout.
+   ========================================== */
+
+/* Installed-app shell only shows on small screens */
+.mobile-tabbar,
+.quick-add-fab {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: contain;
+  }
+
+  .app {
+    min-height: 100dvh;
+  }
+
+  /* ---------- Navigation: bottom tabs replace the sidebar ---------- */
+  .sidebar,
+  .sidebar-overlay,
+  .mobile-menu-btn {
+    display: none !important;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 60px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    gap: 10px;
+    flex-wrap: nowrap;
+    align-items: center;
+    background: rgba(9, 13, 24, 0.86);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  .topbar-left {
+    flex: 1;
+    min-width: 0;
+    gap: 0;
+  }
+  .page-heading { min-width: 0; }
+  .greeting {
+    font-size: 11px;
+    margin-bottom: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .page-title {
+    font-size: 21px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-right {
+    width: auto;
+    flex-shrink: 0;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .topbar-date,
+  .search-wrap {
+    display: none !important;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+  .profile-pill {
+    padding: 4px;
+    border-radius: 11px;
+  }
+  .profile-pill-name { display: none; }
+
+  /* Notifications become a floating card under the top bar */
+  .notification-panel {
+    position: fixed;
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 170px);
+  }
+  .notification-list {
+    max-height: calc(100dvh - 300px);
+  }
+
+  /* ---------- Main content spacing ---------- */
+  .main {
+    padding: 16px 14px calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: 100%;
+  }
+  .footer { display: none; }
+
+  /* Phones must never expand the layout viewport. Long, non-wrapping
+     text inside flex/grid children defaults to min-width:auto and can
+     make the page wider than the screen (which also breaks fixed
+     elements like the tab bar). Let every shell element shrink. */
+  .page,
+  .page > *,
+  .panel,
+  .panel-header,
+  .panel-header > *,
+  .dash-grid,
+  .dash-grid > *,
+  .stats-grid > *,
+  .upcoming-item,
+  .upcoming-info,
+  .upcoming-title,
+  .dash-habit-item,
+  .dash-habit-info,
+  .recommendation-item {
+    min-width: 0;
+  }
+
+  .page-header-row {
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .page-subtitle { font-size: 13px; }
+  .page-header-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .page-header-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* The quick-add button covers these on phones */
+  #addTaskBtn,
+  #addHabitBtn,
+  #addExpenseBtn,
+  #addGoalBtn,
+  #dashQuickFocus,
+  #dashQuickAddTask {
+    display: none;
+  }
+
+  /* ---------- Cards & panels ---------- */
+  .panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .panel-header {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .panel-title { font-size: 15.5px; }
+  .panel-sub { font-size: 11.5px; }
+
+  .chart-wrap { height: 230px; }
+  .chart-wrap-lg { height: 240px; }
+  .chart-wrap-doughnut {
+    height: 220px;
+    max-width: 260px;
+  }
+  .legend-dot { font-size: 11px; }
+
+  /* Dashboard stats: compact 2x2 grid */
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .stat-card-top {
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+  .stat-icon svg { width: 18px; height: 18px; }
+  .stat-pill {
+    font-size: 9.5px;
+    padding: 3px 7px;
+  }
+  .stat-label {
+    font-size: 11px;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+  .stat-value { font-size: 22px; }
+  .stat-unit { font-size: 12px; margin-left: 2px; }
+  .stat-currency { font-size: 15px; }
+  .stat-meta { font-size: 10.5px; }
+  .stat-bar { margin-top: 10px; }
+
+  /* Summary strips become compact 3-up cards */
+  .habits-summary-grid,
+  .goals-summary-grid,
+  .expense-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mini-stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 11px;
+    border-radius: 13px;
+  }
+  .mini-stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  .mini-stat-icon svg { width: 17px; height: 17px; }
+  .mini-stat-value { font-size: 16px; }
+  .mini-stat-label {
+    font-size: 9.5px;
+    line-height: 1.2;
+  }
+  .stat-card-compact { padding: 12px; }
+  .stat-card-compact .stat-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .stat-card-compact .stat-value { font-size: 18px; }
+
+  /* ---------- Tasks ---------- */
+  .task-toolbar {
+    padding: 12px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .task-toolbar-left { gap: 10px; }
+  .filter-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .filter-group .select-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  #taskFilterStatus { grid-column: 1 / -1; }
+  .task-count { font-size: 12px; }
+
+  .task-list { gap: 10px; }
+  .task-card {
+    padding: 13px 12px;
+    gap: 10px;
+    border-radius: 14px;
+    flex-wrap: nowrap;
+  }
+  .task-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .task-check {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    margin-top: 0;
+  }
+  .task-check svg { width: 15px; height: 15px; }
+  .task-title { font-size: 14.5px; }
+  .task-title-row {
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .priority-badge,
+  .category-badge {
+    font-size: 9px;
+    padding: 3px 7px;
+  }
+  .task-desc {
+    font-size: 12.5px;
+    margin-bottom: 8px;
+  }
+  .task-meta { gap: 6px 10px; }
+  .task-meta-item { font-size: 11px; }
+  .task-actions {
+    width: auto !important;
+    margin-left: 0;
+    padding-top: 0 !important;
+    gap: 2px;
+  }
+  .task-actions .action-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* ---------- Habits ---------- */
+  .habit-card {
+    padding: 13px 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+  .habit-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .habit-emoji {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .habit-name { font-size: 14px; }
+  .habit-meta {
+    gap: 4px 8px;
+    font-size: 10.5px;
+    flex-wrap: wrap;
+  }
+  .habit-actions { gap: 4px; }
+  .habit-toggle {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
+
+  /* ---------- Focus ---------- */
+  .focus-timer-panel { padding: 22px 14px; }
+  .focus-ring-container { margin-bottom: 20px; }
+  .focus-time { font-size: clamp(46px, 15vw, 62px); }
+  .focus-controls { gap: 8px; }
+  .focus-controls .btn { height: 46px; }
+
+  /* ---------- Money / goals / mood cards ---------- */
+  .transaction-item { padding: 12px; }
+  .goal-card { padding: 14px; }
+  .goal-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .mood-history-item { padding: 12px; }
+  .upcoming-item { padding: 12px; }
+
+  /* Mood picker: 5 friendly taps, 3 on tiny phones */
+  .mood-options {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .mood-option {
+    padding: 10px 2px;
+    border-radius: 12px;
+  }
+  .mood-face { width: 34px; height: 34px; }
+  .mood-name { font-size: 9px; }
+  .mood-save-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .mood-save-row .btn { justify-content: center; }
+
+  /* ---------- Forms & bottom-sheet modals ---------- */
+  .text-input,
+  .select-input,
+  .textarea-input {
+    /* 16px keeps iOS from zooming the page on focus */
+    font-size: 16px;
+    min-height: 50px;
+  }
+  .textarea-input { min-height: 92px; }
+  .btn { height: 46px; }
+
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal {
+    max-width: 100%;
+    width: 100%;
+    margin: auto auto 0;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    animation: sheetIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .modal::before {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 4px;
+    margin: 9px auto 0;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .modal-sm,
+  .modal-xs { max-width: 100%; }
+  .modal-header {
+    padding: 14px 18px 0;
+    margin-bottom: 4px;
+  }
+  .modal-title { font-size: 18px; }
+  .modal-sub { font-size: 12px; }
+  .modal-body {
+    padding: 14px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .modal-footer {
+    margin-top: 16px;
+    padding-top: 14px;
+    gap: 8px;
+  }
+  .modal-footer .btn { flex: 1; justify-content: center; }
+  .modal-footer-compact {
+    padding: 0 18px calc(20px + env(safe-area-inset-bottom, 0px));
+    margin-top: 8px;
+  }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+
+  /* ---------- Bottom tab bar ---------- */
+  .mobile-tabbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    gap: 2px;
+    padding: 6px 5px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: rgba(10, 15, 29, 0.92);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.4);
+  }
+  .tabbar-item {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 1px 5px;
+    border-radius: 12px;
+    color: var(--text-dim);
+    position: relative;
+    transition: color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+    touch-action: manipulation;
+  }
+  .tabbar-item:active { transform: scale(0.94); }
+  .tabbar-item.active {
+    color: #fff;
+    background: linear-gradient(180deg, rgba(124, 92, 255, 0.24), rgba(34, 211, 238, 0.06));
+  }
+  .tabbar-item.active::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    width: 16px;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--gradient-primary);
+  }
+  .tabbar-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tabbar-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tabbar-badge {
+    position: absolute;
+    top: -5px;
+    right: -9px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 99px;
+    background: var(--gradient-purple);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 2px #0d1424;
+  }
+  .tabbar-badge.show { display: inline-flex; }
+
+  /* ---------- Quick add ---------- */
+  .quick-add-fab {
+    display: flex;
+    position: fixed;
+    right: 16px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--gradient-primary);
+    box-shadow: 0 12px 30px rgba(124, 92, 255, 0.45);
+    z-index: 65;
+    touch-action: manipulation;
+    transition: transform 0.14s ease;
+  }
+  .quick-add-fab:active { transform: scale(0.92); }
+
+  /* ---------- Assistant + toasts + install banner clear the tab bar ---------- */
+  .assistant-fab {
+    right: 19px;
+    bottom: calc(142px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+  }
+  .assistant-fab svg { width: 22px; height: 22px; }
+  .assistant-panel {
+    left: 10px;
+    right: 10px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: min(66dvh, 520px);
+    max-height: calc(100dvh - 160px);
+  }
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+  }
+  .install-banner {
+    left: 12px;
+    right: 12px;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(16px);
+    max-width: none;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    justify-content: space-between;
+    z-index: 80;
+  }
+  .install-banner.show { transform: translateY(0); }
+  .install-banner p {
+    flex: 1 1 100%;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .install-banner .btn,
+  .install-banner .btn-ghost-sm {
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 40px;
+    height: 40px !important;
+  }
+
+  /* ---------- Landing page ---------- */
+  .landing {
+    display: block;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(30px + env(safe-area-inset-bottom, 0px));
+  }
+  .landing-nav {
+    position: relative;
+    padding: 0;
+    margin-bottom: 48px;
+  }
+  .landing-skip {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .landing-brand-name { font-size: 20px; }
+  .landing-hero {
+    max-width: none;
+    padding: 0;
+  }
+  .landing-title {
+    font-size: clamp(34px, 9.4vw, 44px);
+    margin-bottom: 16px;
+  }
+  .landing-sub {
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .landing-eyebrow {
+    font-size: 11px;
+    padding: 7px 11px;
+    margin-bottom: 18px;
+  }
+  .landing-cta {
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .landing-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .landing-preview { display: none; }
+
+  /* ---------- Touch devices: no sticky hover effects ---------- */
+  @media (hover: none) {
+    .stat-card:hover,
+    .goal-card:hover,
+    .habit-card:hover,
+    .task-card:hover,
+    .panel:hover {
+      transform: none;
+    }
+    .btn:hover,
+    .icon-btn:hover,
+    .action-btn:hover {
+      transform: none;
+    }
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0.6;
+    transform: translateY(46px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tiny phones */
+@media (max-width: 380px) {
+  .tabbar-label { font-size: 8.5px; }
+  .tabbar-icon svg { width: 19px; height: 19px; }
+  .mood-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mood-face { width: 38px; height: 38px; }
+  .mood-name { font-size: 10px; }
+  .task-title { font-size: 14px; }
+  .task-desc { display: none; }
+  .page-title { font-size: 19px; }
+}
+
+/* Landscape phones: keep the shell usable */
+@media (max-width: 900px) and (max-height: 480px) {
+  .topbar { min-height: 52px; }
+  .mobile-tabbar { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar-item { min-height: 42px; }
+  .tabbar-label { display: none; }
+  .quick-add-fab {
+    width: 48px;
+    height: 48px;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+  .assistant-fab {
+    bottom: calc(122px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+  }
+  .main { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+}

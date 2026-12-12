@@ -1,0 +1,13 @@
+node_modules/
+*.log
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.env
+node_modules/
+opencode.exe
+android/.gradle/
+android/.idea/
+android/local.properties
+android/**/build/
